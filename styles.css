@@ -1,0 +1,174 @@
+/* =====================================================
+   VARIABLES SYNTHWAVE (MIAMI VICE STYLE)
+===================================================== */
+:root {
+    --color-neon: #00F3FF;
+    --color-accent: #BD00FF;
+
+    --neon-brillo: rgba(0, 243, 255, 0.65);
+    --neon-suave: rgba(189, 0, 255, 0.35);
+
+    --bg-start: #120429;
+    --bg-end: #0a021a;
+
+    --panel: rgba(45, 10, 70, 0.85);
+    --border-soft: rgba(0, 243, 255, 0.3);
+}
+
+/* =====================================================
+   ANIMACIONES
+===================================================== */
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 5px var(--neon-suave); }
+    50% {
+        box-shadow:
+            0 0 15px var(--neon-brillo),
+            0 0 25px var(--color-accent);
+    }
+    100% { box-shadow: 0 0 5px var(--neon-suave); }
+}
+
+/* =====================================================
+   BODY / FONDO GRID RETRO
+===================================================== */
+body {
+    background-color: var(--bg-end);
+
+    background-image:
+        linear-gradient(rgba(189, 0, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(189, 0, 255, 0.08) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+    background-position: center top;
+
+    color: #e0faff;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+.navbar {
+    background: linear-gradient(90deg, #180536, #240046) !important;
+    border-bottom: 2px solid var(--color-accent);
+    box-shadow: 0 0 15px rgba(189, 0, 255, 0.3);
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 0 0 8px var(--color-neon);
+}
+
+/* =====================================================
+   VIDEO PANEL NEON
+===================================================== */
+video {
+    width: 640px;
+    height: 480px;
+
+    background: var(--panel);
+    border: 3px solid var(--color-neon);
+
+    box-shadow:
+        0 0 15px var(--neon-brillo),
+        0 0 35px var(--neon-suave);
+
+    animation: pulseGlow 3s infinite;
+}
+
+/* =====================================================
+   TEXTO ESTADO (GLITCH BICOLOR)
+===================================================== */
+#estado {
+    font-weight: bold;
+    font-size: 1.6rem;
+    color: var(--color-neon);
+
+    text-shadow:
+        -2px 0 var(--color-accent),
+         2px 0 var(--color-neon);
+
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+   TABLA FORMATO HUD (BOOTSTRAP FIX)
+===================================================== */
+.table {
+    background: var(--panel) !important;
+    border: 1px solid var(--border-soft) !important;
+    color: #d1f7ff !important;
+    border-radius: 0px;
+    overflow: hidden;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 90%,
+        95% 100%,
+        0 100%
+    );
+
+    box-shadow: 0 0 30px rgba(189, 0, 255, 0.15);
+    position: relative;
+}
+
+/* Quitar fondo blanco bootstrap */
+.table th,
+.table td {
+    background-color: transparent !important;
+    color: #d1f7ff !important;
+    border-color: rgba(189, 0, 255, 0.2) !important;
+}
+
+/* Striping oscuro */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(45, 10, 70, 0.6) !important;
+}
+
+/* Hover neon */
+.table-hover tbody tr:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 243, 255, 0.15),
+        transparent
+    ) !important;
+
+    color: #ffffff !important;
+    text-shadow: 0 0 5px var(--color-neon);
+    transform: translateX(6px);
+}
+
+/* HEADER */
+.table thead {
+    background: linear-gradient(90deg, #180536, #240046) !important;
+    border-bottom: 2px solid var(--color-accent) !important;
+}
+
+.table thead th {
+    color: var(--color-accent) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Borde interno decorativo */
+.table::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--color-accent);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer {
+    background: #0a021a !important;
+    border-top: 1px solid var(--color-accent);
+    color: #a0a3c0;
+    font-size: 0.9rem;
+}
